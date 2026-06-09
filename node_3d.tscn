@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://d2g3pc5xhxe2p"]
+
+[ext_resource type="Script" uid="uid://yk5wia6gb0ax" path="res://Test.gd" id="1_a202f"]
+[ext_resource type="Script" uid="uid://4emn5iip42fb" path="res://Rotate.gd" id="2_noarx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a202f"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("ProceduralSkyMaterial_a202f")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_noarx"]
+albedo_color = Color(0.90588236, 0.37254903, 0.4, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_a0tk4"]
+material = SubResource("StandardMaterial3D_noarx")
+
+[node name="Node3D" type="Node3D" unique_id=1282693770]
+script = ExtResource("1_a202f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2141098298]
+mesh = SubResource("BoxMesh_a202f")
+script = ExtResource("2_noarx")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=493057040]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1766192259]
+handle_input_locally = false
+size = Vector2i(480, 270)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=144326379]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.70710677, -0.7071068, -0.5, 0.5, 3.1748898, 4.587249, 3.341)
+projection = 1
+size = 5.851
+near = 0.02
+far = 20.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport/Camera3D" unique_id=377615332]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=1478446614]
+environment = SubResource("Environment_a0tk4")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=676341885]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, -0.58246803, 0)
+mesh = SubResource("PlaneMesh_a0tk4")
